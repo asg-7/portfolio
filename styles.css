@@ -8,3 +8,4 @@
 .look-visual{background-position:center;background-size:contain;background-repeat:no-repeat}.look-visual.reference-art .orbit,.look-visual.reference-art .orbit-core,.look-visual.reference-art .orb,.look-visual.reference-art .look-state{display:none}.look-visual.reference-art{width:100%;min-height:350px}
 .pick-card.selected{z-index:8;transform:translateY(-55px) scale(1.12) rotateY(12deg);border-color:var(--ivory);box-shadow:0 0 45px #c5b77c44}.picker-cards.has-selection .pick-card:not(.selected){opacity:.46;transform:scale(.96)}
 .resume-download{font:9px var(--mono);letter-spacing:.08em;color:var(--gold)}
+.case-sections{margin-top:32px;border-top:1px solid var(--line)}.case-block{padding:20px 0;border-bottom:1px solid var(--line)}.case-block p:last-child{max-width:800px;color:var(--ivory-dim);margin:0}.case-status{font:10px var(--mono);color:var(--gold)}
