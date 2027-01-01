@@ -28,4 +28,4 @@
 
 ## Delivery state
 
-The refinement is prepared for `main`; GitHub Pages is configured to build `dist/` from `main`. The deployment result will be recorded after the push.
+The refinement was pushed to `main` at `943cd21`. GitHub Pages workflow run [#19](https://github.com/asg-7/portfolio/actions/runs/53174152042) completed successfully and deployed `dist/`.
