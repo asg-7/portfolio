@@ -21,8 +21,12 @@ test("every required route has a direct-load HTML file and one H1", async () => 
 
 test("home picker has exactly the four fixed destinations", async () => {
   const html = await readFile(path.join(root, "index.html"), "utf8");
+  const script = await readFile(path.join(root, "site.js"), "utf8");
   const cards = [...html.matchAll(/class="pick-card" href="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(cards, ["projects/", "experience/", "certificates/", "accomplishments/"]);
+  assert.match(script, /picker\?\.querySelector\('h2'\)/);
+  assert.doesNotMatch(script, /picker\?\.querySelector\('\.pick-card'\)\?\.focus/);
+  assert.match(html, /class="skip-intro"/);
 });
 
 test("home keeps the name on one line and provides three animated route cards", async () => {
@@ -37,11 +41,13 @@ test("home keeps the name on one line and provides three animated route cards", 
 test("What I Look For keeps the full painting available for every selection", async () => {
   const html = await readFile(path.join(root, "about/index.html"), "utf8");
   const script = await readFile(path.join(root, "site.js"), "utf8");
-  assert.match(html, /look-painting[^>]+painting\.png/);
+  assert.match(html, /look-painting[^>]+zero\.jpg/);
   assert.match(html, /Impactful work[\s\S]*Meaningful work[\s\S]*Diverse team of talented folks/);
+  assert.match(script, /zero\.jpg[\s\S]*one\.jpg[\s\S]*two\.jpg[\s\S]*three\.jpg/);
+  assert.match(script, /all-selected/);
   assert.doesNotMatch(html, /Good work has|a point of view/);
   assert.doesNotMatch(script, /backgroundImage\s*=\s*selected\.length/);
-  await access(path.join(root, "assets/look-for/painting.png"));
+  for (const state of ["zero.jpg", "one.jpg", "two.jpg", "three.jpg"]) await access(path.join(root, "assets/look-for", state));
 });
 
 test("the same Volvelle is present on home and Connect without duplicate link rows", async () => {
@@ -51,7 +57,9 @@ test("the same Volvelle is present on home and Connect without duplicate link ro
   assert.match(home, /id="home-contact-volvelle"/);
   assert.match(connect, /id="contact-volvelle"/);
   assert.doesNotMatch(connect, /contact-fallback|four ways in/);
-  assert.match(entry, /#contact-volvelle, #home-contact-volvelle/);
+  assert.match(entry, /#contact-volvelle, #home-contact-volvelle, #look-contact-volvelle/);
+  assert.match(await readFile(path.join(root, "about/index.html"), "utf8"), /id="look-contact-volvelle"/);
+  assert.match(await readFile(path.join(root, "scripts/normalize-shell.mjs"), "utf8"), /relative === "about\/index\.html"/);
   assert.match(entry, /openOnMount/);
   assert.match(await readFile(path.join(root, "src/components/motion/volvelle.tsx"), "utf8"), /instance\.show\(false, false\)/);
   assert.match(await readFile(path.join(root, "src/components/motion/volvelle.tsx"), "utf8"), /outsidePress: !openOnMount/);
@@ -75,6 +83,26 @@ test("cross-route transitions have a named, reduced-motion-aware reveal per rout
   }
   assert.match(css, /prefers-reduced-motion:reduce[\s\S]*view-transition-new\(route-connect\)/);
   assert.match(normalizer, /data-route="\$\{page\}"/);
+  assert.match(css, /route-home-fast \.28s/);
+  assert.doesNotMatch(css.slice(css.lastIndexOf("/* Keep page changes")), /clip-path/);
+});
+
+
+test("contact wheel prompt says Click me while retaining Space keyboard control", async () => {
+  const component = await readFile(path.join(root, "src/components/motion/volvelle.tsx"), "utf8");
+  const wheel = await readFile(path.join(root, "src/components/motion/volvelle/wheel.ts"), "utf8");
+  assert.match(component, /space:\s*"Click me!"/);
+  assert.match(wheel, /e\.code === "Space"/);
+});
+
+test("pathway cards reverse into the Make It Matter state on scroll exit", async () => {
+  const home = await readFile(path.join(root, "index.html"), "utf8");
+  const script = await readFile(path.join(root, "site.js"), "utf8");
+  const css = await readFile(path.join(root, "styles.css"), "utf8");
+  assert.equal((home.match(/class="pathway-title"/g) ?? []).length, 3);
+  assert.match(script, /\.pathway-card/);
+  assert.match(script, /else\s*\{\s*entry\.target\.classList\.remove\('is-visible'\)/);
+  assert.match(css, /\.pathway-card\.is-visible \.pathway-title/);
 });
 
 test("shared shell uses Home, About, Resume and Connect", async () => {
@@ -102,7 +130,7 @@ test("palette literals are neutral and supplied look-for art is grayscale", asyn
       assert.equal(hex.slice(2, 4), hex.slice(4, 6), `${file} has colored value ${color}`);
     }
   }
-  for (const name of ["zero.jpg", "two.jpg", "three.jpg"]) {
+  for (const name of ["zero.jpg", "one.jpg", "two.jpg", "three.jpg"]) {
     const bytes = await readFile(path.join(root, "assets/look-for", name));
     assert.ok(bytes.length > 1000, `${name} is missing or empty`);
   }
@@ -124,7 +152,7 @@ test("all production route files are copied into the build output", async () => 
   await access(path.join(root, "dist", "Anubhav_Sengupta_Technical_Resume.pdf"));
   await access(path.join(root, "dist", "assets/look-for/zero.jpg"));
   const builtAssets = await readdir(path.join(root, "dist", "assets"));
-  assert.ok(builtAssets.some((name) => name.startsWith("painting-") && name.endsWith(".png")));
+  for (const state of ["zero.jpg", "one.jpg", "two.jpg", "three.jpg"]) await access(path.join(root, "dist/assets/look-for", state));
 });
 
 test("local links resolve to a file or directory in the repository", async () => {

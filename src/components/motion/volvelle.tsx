@@ -17,7 +17,7 @@ export { ICONS as volvelleIcons } from "./volvelle/icons";
 export const volvelleMessages = {
   trigger: "{name}. Open the wheel",
   question: "Where to?",
-  space: "Space",
+  space: "Click me!",
   menu: "Choose a destination",
   instructions:
     "Left and right select items. Down and up browse actions. Enter chooses. Escape cancels.",

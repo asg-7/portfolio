@@ -59,7 +59,9 @@
       shutter?.setAttribute('aria-hidden', 'true');
       picker?.classList.add('picker-open');
       picker?.removeAttribute('aria-hidden');
-      picker?.querySelector('.pick-card')?.focus({ preventScroll: true });
+      const heading = picker?.querySelector('h2');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
     };
     intro.querySelector('.skip-intro')?.addEventListener('click', finish);
     enterPicker?.addEventListener('click', openPicker);
@@ -91,14 +93,29 @@
     stateText.setAttribute('aria-live', 'polite');
     if (!stateText.isConnected) art.append(stateText);
     const labels = { impact: 'Impactful work', meaning: 'Meaningful work', diverse: 'Diverse team of talented folks' };
+    const pictures = ['../assets/look-for/zero.jpg', '../assets/look-for/one.jpg', '../assets/look-for/two.jpg', '../assets/look-for/three.jpg'];
+    pictures.forEach((source) => { const preload = new Image(); preload.src = source; });
+    let artChangeTimer = 0;
     const update = () => {
       const selected = checks.filter((item) => item.checked).map((item) => item.value);
       const key = selected.length ? selected.join('-') : 'none';
+      const image = art.querySelector('.look-painting');
       art.dataset.state = key;
+      art.dataset.count = String(selected.length);
       art.setAttribute('aria-label', `${selected.length} of 3 qualities selected: ${selected.length ? selected.map((value) => labels[value]).join(', ') : 'none'}`);
       stateText.textContent = `${selected.length} of 3 qualities selected`;
-      art.style.setProperty('--look-count', selected.length);
-      art.classList.toggle('has-selection', selected.length > 0);
+      if (image instanceof HTMLImageElement && !image.getAttribute('src')?.endsWith(pictures[selected.length])) {
+        window.clearTimeout(artChangeTimer);
+        art.classList.add('art-changing');
+        image.src = pictures[selected.length];
+        image.alt = `${selected.length} of 3 qualities selected in the What I Look For illustration`;
+        artChangeTimer = window.setTimeout(() => art.classList.remove('art-changing'), reduceMotion ? 0 : 220);
+      }
+      const banner = art.querySelector('.look-connect-banner');
+      const allSelected = selected.length === 3;
+      art.classList.toggle('all-selected', allSelected);
+      banner?.setAttribute('aria-hidden', String(!allSelected));
+      if (banner instanceof HTMLElement) banner.inert = !allSelected;
     };
     checks.forEach((item) => item.addEventListener('change', update));
     update();
@@ -110,11 +127,12 @@
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+        } else {
+          entry.target.classList.remove('is-visible');
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.section, .project, .resume-summary article, .case-block').forEach((element) => {
+    }, { threshold: 0.18 });
+    document.querySelectorAll('.section, .project, .resume-summary article, .case-block, .pathway-card').forEach((element) => {
       element.classList.add('reveal');
       observer.observe(element);
     });

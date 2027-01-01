@@ -13,10 +13,12 @@
 - Opened every production route directly at a 320 px viewport. All 14 pages had one H1 and no horizontal overflow.
 - Checked the shared navigation and mobile menu at 390 px. The menu opens and closes, and focus returns to the menu trigger.
 - Checked the Contact Volvelle at desktop and mobile widths. The center label is fully visible, Escape closes the wheel and returns focus, and the four destinations are available as direct links in the required order: Mail, LinkedIn, Instagram, GitHub.
-- Checked the About interaction on mobile: selecting a quality updates its state and accessible label. The full painting remains visible for all selection combinations.
+- Checked all four supplied About frames at desktop and mobile widths. Each checkbox count selects the matching zero, one, two or three quality blueprint; the three-choice state slides in the interactive contact wheel.
 - Checked the homepage title on one line at 320 px, and confirmed the page has no horizontal overflow at that width.
+- Checked the intro shutter animation, skip button, and picker with no card selected until a visitor clicks one.
 - Checked homepage links for Projects, Experience and Connect and the full Volvelle mounting point on Home.
-- Checked route-specific cross-document View Transition definitions and reduced-motion overrides.
+- Checked the short route-specific cross-document View Transitions and reduced-motion overrides.
+- Checked the Make It Matter cards entering as Projects, Experience and Connect, then reversing to the phrase on scroll-up.
 - Updated the shared Volvelle to open by default on Home and Connect while leaving keyboard focus on the page; outside clicks on Home do not collapse it while visitors use the intro.
 - Visually checked the homepage intro and card picker at a 320 px viewport.
 
@@ -28,4 +30,4 @@
 
 ## Delivery state
 
-The refinement was pushed to `main` at `943cd21`. GitHub Pages workflow run [#19](https://github.com/asg-7/portfolio/actions/runs/53174152042) completed successfully and deployed `dist/`.
+This QA record will be updated with the new GitHub Pages workflow result after the current refinement is pushed.

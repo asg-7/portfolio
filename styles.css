@@ -89,3 +89,59 @@ body[data-route="accomplishments"]>main{view-transition-name:route-accomplishmen
 @media(max-width:360px){.hero h1{font-size:clamp(2.15rem,8.5vw,2.7rem)}.pathway-card{min-height:136px}}
 .contact-feature-orb{grid-template-columns:minmax(0,1fr)}
 @media(prefers-reduced-motion:reduce){::view-transition-old(route-home),::view-transition-new(route-home),::view-transition-old(route-about),::view-transition-new(route-about),::view-transition-old(route-projects),::view-transition-new(route-projects),::view-transition-old(route-experience),::view-transition-new(route-experience),::view-transition-old(route-connect),::view-transition-new(route-connect),::view-transition-old(route-certificates),::view-transition-new(route-certificates),::view-transition-old(route-accomplishments),::view-transition-new(route-accomplishments){animation:none!important}}
+
+/* Polished first visit and scroll-reversible route cards. */
+.intro.intro-active{animation:intro-arrive .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes intro-arrive{from{opacity:.82}to{opacity:1}}
+.intro.intro-active .shutter-title{animation:intro-title-in .72s cubic-bezier(.22,1,.36,1) both}
+.intro.intro-active .shutter-star{animation:star-turn 48s linear infinite,intro-star-in .82s cubic-bezier(.22,1,.36,1) both}
+.intro.intro-active .shutter-die{animation:die-turn 12s ease-in-out infinite alternate,intro-die-in .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes intro-title-in{from{opacity:0;transform:translateY(20px);letter-spacing:.015em}to{opacity:1;transform:none;letter-spacing:-.06em}}
+@keyframes intro-star-in{from{opacity:0;transform:scale(.94) rotate(-8deg)}to{opacity:.82;transform:scale(1) rotate(0)}}
+@keyframes intro-die-in{from{opacity:0;transform:translateY(-12px) rotate(5deg)}to{opacity:1;transform:translateY(0) rotate(18deg)}}
+.picker.picker-open{animation:picker-in .34s cubic-bezier(.22,1,.36,1) both}
+.picker h2:focus{outline:none}
+.picker .pick-card.selected{transform:none;border-color:var(--line-strong)}
+.pathway-card{opacity:0;transform:translate3d(0,-28px,0);transition:opacity .28s ease,transform .38s cubic-bezier(.22,1,.36,1),border-color .2s,background-color .2s}
+.pathway-card.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.pathway-card:nth-child(2){transition-delay:45ms}.pathway-card:nth-child(3){transition-delay:90ms}
+.pathway-card .pathway-title{position:absolute;top:50%;left:22px;right:22px;transform:translateY(-50%);font:500 clamp(1.45rem,2.1vw,2rem)/1.05 var(--display);letter-spacing:-.035em;transition:opacity .2s ease,transform .34s cubic-bezier(.22,1,.36,1)}
+.pathway-card h3,.pathway-card p,.pathway-card .pathway-arrow{opacity:0;transform:translate3d(0,-12px,0);transition:opacity .2s ease,transform .34s cubic-bezier(.22,1,.36,1)}
+.pathway-card.is-visible .pathway-title{opacity:0;transform:translateY(calc(-50% + 18px))}
+.pathway-card.is-visible h3,.pathway-card.is-visible p,.pathway-card.is-visible .pathway-arrow{opacity:1;transform:none}
+.pathway-card.is-visible h3{transition-delay:70ms}.pathway-card.is-visible p{transition-delay:110ms}.pathway-card.is-visible .pathway-arrow{transition-delay:130ms}
+.look-visual{position:relative;isolation:isolate}
+.look-painting{width:100%;height:100%;max-width:100%;object-fit:contain;transition:opacity .18s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.look-visual.art-changing .look-painting{opacity:.28;transform:scale(.985)}
+.look-connect-banner{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;min-height:58px;display:flex;align-items:center;gap:12px;padding:10px 16px;border:1px solid var(--line-strong);background:rgba(8,8,8,.96);font:11px var(--mono);letter-spacing:.09em;transform:translate3d(0,calc(100% + 18px),0);opacity:0;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .22s ease;pointer-events:none}
+.look-visual.all-selected .look-connect-banner{transform:translate3d(0,0,0);opacity:1;pointer-events:auto}
+.look-orb{position:relative;display:inline-block;width:30px;height:30px;border:1px solid var(--light-grey);border-radius:50%;animation:look-orbit 5s linear infinite}
+.look-orb:before,.look-orb:after{content:"";position:absolute;inset:4px;border:1px solid var(--line-strong);border-radius:50%;transform:rotate(60deg) scaleX(.48)}
+.look-orb:after{transform:rotate(-60deg) scaleX(.48)}
+.look-orb i{position:absolute;top:1px;left:12px;width:4px;height:4px;background:var(--white);border-radius:50%}.look-orb i:nth-child(2){top:12px;left:2px}.look-orb i:nth-child(3){top:23px;left:12px}.look-orb i:nth-child(4){top:12px;left:23px}
+@keyframes look-orbit{to{transform:rotate(360deg)}}
+.look-connect-banner b{font-weight:500}.look-connect-banner>span:last-child{margin-left:auto;font-size:18px}
+/* Keep page changes short and GPU-friendly; distinct directions remain per route. */
+::view-transition-old(route-home),::view-transition-old(route-about),::view-transition-old(route-projects),::view-transition-old(route-experience),::view-transition-old(route-connect),::view-transition-old(route-certificates),::view-transition-old(route-accomplishments){animation:route-old-soft .12s ease-out both}
+::view-transition-new(route-home){animation:route-home-fast .28s cubic-bezier(.22,1,.36,1) both}
+::view-transition-new(route-about){animation:route-about-fast .26s cubic-bezier(.22,1,.36,1) both}
+::view-transition-new(route-projects){animation:route-projects-fast .28s cubic-bezier(.22,1,.36,1) both}
+::view-transition-new(route-experience){animation:route-experience-fast .27s cubic-bezier(.22,1,.36,1) both}
+::view-transition-new(route-connect){animation:route-connect-fast .28s cubic-bezier(.22,1,.36,1) both}
+::view-transition-new(route-certificates){animation:route-certificates-fast .26s cubic-bezier(.22,1,.36,1) both}
+::view-transition-new(route-accomplishments){animation:route-accomplishments-fast .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes route-old-soft{to{opacity:.88}}
+@keyframes route-home-fast{from{opacity:.72;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+@keyframes route-about-fast{from{opacity:.72;transform:translate3d(14px,0,0)}to{opacity:1;transform:none}}
+@keyframes route-projects-fast{from{opacity:.68;transform:translate3d(0,16px,0) scale(.99)}to{opacity:1;transform:none}}
+@keyframes route-experience-fast{from{opacity:.7;transform:translate3d(0,-12px,0)}to{opacity:1;transform:none}}
+@keyframes route-connect-fast{from{opacity:.68;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes route-certificates-fast{from{opacity:.72;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+@keyframes route-accomplishments-fast{from{opacity:.7;transform:translate3d(-12px,0,0)}to{opacity:1;transform:none}}
+@media(max-width:680px){.pathway-card .pathway-title{left:18px;right:18px}.look-connect-banner{left:8px;right:8px;bottom:8px}}
+@media(prefers-reduced-motion:reduce){.intro.intro-active,.intro.intro-active .shutter-title,.intro.intro-active .shutter-star,.intro.intro-active .shutter-die,.picker.picker-open{animation:none!important}.pathway-card,.pathway-card .pathway-title,.pathway-card h3,.pathway-card p,.pathway-card .pathway-arrow{opacity:1!important;transform:none!important;transition:none!important}.pathway-card .pathway-title{display:none}.look-connect-banner{transition:none!important}.look-orb{animation:none!important}::view-transition-old(route-home),::view-transition-old(route-about),::view-transition-old(route-projects),::view-transition-old(route-experience),::view-transition-old(route-connect),::view-transition-old(route-certificates),::view-transition-old(route-accomplishments),::view-transition-new(route-home),::view-transition-new(route-about),::view-transition-new(route-projects),::view-transition-new(route-experience),::view-transition-new(route-connect),::view-transition-new(route-certificates),::view-transition-new(route-accomplishments){animation:none!important}}
+.look-connect-banner{min-height:190px;justify-content:space-between;overflow:hidden}
+.look-connect-banner b{font:500 12px var(--mono);letter-spacing:.1em;white-space:nowrap}
+.look-connect-banner #look-contact-volvelle{width:190px;height:190px;flex:0 0 190px;display:grid;place-items:center}
+.look-connect-banner #look-contact-volvelle .volvelle{--v-size:180px;width:180px;height:180px}
+@media(max-width:680px){.look-connect-banner{min-height:unset;gap:4px;flex-direction:column;padding:10px}.look-connect-banner #look-contact-volvelle{width:min(170px,58vw);height:min(170px,58vw);flex-basis:auto}.look-connect-banner #look-contact-volvelle .volvelle{--v-size:min(165px,56vw);width:min(165px,56vw);height:min(165px,56vw)}}
