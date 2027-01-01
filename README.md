@@ -1,15 +1,35 @@
 # Anubhav Sengupta — Portfolio
 
-A responsive editorial portfolio for Anubhav Sengupta, built as a static site for GitHub Pages.
+A static, responsive portfolio with direct GitHub Pages routes and a React island for the uploaded beUI Volvelle contact wheel.
 
-## Local preview
-Open `index.html` in a browser, or run `python -m http.server 8000` from this directory.
+## Development
 
-## Deploy
-The included GitHub Actions workflow publishes the site to GitHub Pages from `main`. Enable Pages with **GitHub Actions** as the build source in repository settings if it is not already enabled.
+- Node.js 22 or newer
+- `npm ci`
+- `npm run dev`
+- `npm run typecheck`
+- `npm test`
+- `npm run build`
 
-## Content notes
-- Palette is the card-picker stack: ink, warm ivory, muted gold and olive. Tokens live in `styles.css`.
-- Certificate entries intentionally contain empty, labeled slots for later uploads.
-- Project metrics and experience are sourced from the supplied portfolio blueprint and user-provided text.
-- Replace the email address if desired; social links point to the supplied profiles.
+The production build is written to `dist/`. It includes all route pages, shared assets, the technical resume PDF and the Volvelle bundle. The directory-index routes work as direct URLs on GitHub Pages.
+
+## Route structure
+
+- `/`
+- `/about/`
+- `/resume/`
+- `/connect/` (the earlier `/contact/` route remains available)
+- `/projects/` and its detail routes
+- `/experience/`
+- `/certificates/`
+- `/accomplishments/`
+
+The four entry cards open Projects, Experience, Certificates and Accomplishments. The shared header/footer use Home, About, Resume and Connect.
+
+## Source and licensing
+
+The contact wheel uses the original 11 user-supplied Volvelle modules. The modules retain their source comments and are integrated with a path alias and monochrome CSS tokens. The public beUI component license is included as `LICENSE.beUI`. The React wheel is the only React surface; page content stays static and direct-linkable.
+
+## Content rules
+
+No verified certificate entries or quote text were supplied, so neither is invented. Project details contain only source-backed information. Add a credential only when its title, issuer and date can be verified.

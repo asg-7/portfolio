@@ -1,0 +1,35 @@
+{
+  "name": "anubhav-portfolio",
+  "version": "1.0.0",
+  "description": "A responsive editorial portfolio for Anubhav Sengupta, built as a static site for GitHub Pages.",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "node scripts/normalize-shell.mjs && vite build && node scripts/copy-static.mjs",
+    "dev": "node scripts/normalize-shell.mjs && vite",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "motion": "^15.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "type": "module"
+}

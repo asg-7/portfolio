@@ -1,15 +1,145 @@
-const siteRoot=new URL('.',document.currentScript.src);let quote = 'EDIT THIS QUOTE';const quoteFile=new URL('data/intro-quote.txt?v=5f6f401',siteRoot);fetch(quoteFile).then(r=>r.ok?r.text():'').then(q=>{quote=q.trim().replace(/^\uFEFF/,'')||'EDIT THIS QUOTE';const node=document.querySelector('#intro-quote');if(node)node.textContent=quote}).catch(()=>{quote='EDIT THIS QUOTE'});
-const intro=document.querySelector('#intro');
-if(intro){document.querySelector('#intro-quote').textContent=quote;const shown=sessionStorage.getItem('introSeen');const isHome=location.pathname==='/'||/\/portfolio\/?(?:index\.html)?$/.test(location.pathname);if(isHome&&!shown){intro.classList.add('intro-active');const bar=document.querySelector('#intro-progress'),counter=document.querySelector('#intro-counter');const reveal=()=>{bar.style.width='100%';counter.textContent='100';intro.classList.add('intro-ready')};const timer=setTimeout(reveal,3500);if(document.readyState==='complete')reveal();else window.addEventListener('load',()=>{clearTimeout(timer);reveal()},{once:true});const finish=()=>{sessionStorage.setItem('introSeen','1');intro.classList.add('intro-done');setTimeout(()=>intro.remove(),550)};document.querySelector('.skip-intro').onclick=finish;document.querySelector('.enter-picker').onclick=()=>{document.querySelector('#shutter').hidden=true;document.querySelector('#picker').classList.add('picker-open')};document.querySelector('.close-picker').onclick=()=>document.querySelector('#picker').classList.remove('picker-open');document.querySelectorAll('.pick-card').forEach(a=>a.addEventListener('click',finish));}else intro.remove();}
-const shutter=document.querySelector('#shutter');document.querySelector('#invert-toggle')?.addEventListener('click',()=>shutter.classList.toggle('inverted'));
-let audioCtx=null,osc=null;document.querySelector('#music-toggle')?.addEventListener('click',async e=>{const b=e.currentTarget;try{audioCtx??=new AudioContext();if(audioCtx.state==='suspended')await audioCtx.resume();if(osc){osc.stop();osc=null;b.textContent='MUSIC: OFF'}else{osc=audioCtx.createOscillator();const gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=110;gain.gain.value=.012;osc.connect(gain).connect(audioCtx.destination);osc.start();b.textContent='MUSIC: ON'}}catch{b.textContent='MUSIC: UNAVAILABLE'}});
-const checks=[...document.querySelectorAll('.look-checks input')];function paint(){const vals=checks.filter(x=>x.checked).map(x=>x.value);const art=document.querySelector('#look-art');if(!art)return;art.dataset.state=vals.join('-')||'none';const visual=vals.length===0?'zero':vals.length===2?'two':vals.length===3?'three':'single';art.classList.toggle('reference-art',visual!=='single');art.style.backgroundImage=visual==='single'?'none':`url("${new URL(`assets/look-for/${visual}.jpg`,siteRoot)}")`;art.style.backgroundSize='contain';art.style.backgroundPosition='center';art.style.backgroundRepeat='no-repeat';art.querySelector('.look-state').textContent=vals.length+' SELECTED';art.querySelector('.orbit-core').innerHTML=vals.length?vals.map(v=>({impact:'IMPACT',meaning:'MEANING',diverse:'DIVERSE'}[v])).join('<br>')+'<span>✳</span>':'CRT<br><span>▣</span>';art.setAttribute('aria-label',vals.length?vals.map(v=>({impact:'Impactful work',meaning:'Meaningful work',diverse:'Diverse team of talented folks'}[v])).join(', ')+`. ${vals.length===1?'Single-selection illustration; the supplied reference did not include a one-selection artwork.':'Reference artwork for '+vals.length+' selections.'}`:'Reference artwork for no selections.')}checks.forEach(x=>x.addEventListener('change',paint));paint();
-const prompts=['READY WHEN YOU ARE.','MAKE SOMETHING USEFUL.','LOOK CLOSER.','FOLLOW THE QUESTION.'];let stationIndex=0;const crt=document.querySelector('.crt');function stationKey(e){if(e.key==='Escape'){crt?.classList.remove('active');document.removeEventListener('keydown',stationKey)}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stationIndex=(stationIndex+(e.key==='ArrowRight'?1:prompts.length-1))%prompts.length;document.querySelector('#station-text').textContent=prompts[stationIndex]}else if(e.key==='Enter'){crt?.classList.toggle('active')}}document.querySelector('#station-start')?.addEventListener('click',()=>{crt.classList.add('active');crt.focus();document.addEventListener('keydown',stationKey)});document.querySelector('#station-exit')?.addEventListener('click',()=>{crt.classList.remove('active');document.removeEventListener('keydown',stationKey)});
-const dlg=document.querySelector('#command-dialog'),trigger=document.querySelector('.palette-trigger'),input=document.querySelector('#command-search'),results=document.querySelector('#command-results');const destinations=[['Home','/'],['Projects','/projects/'],['Experience','/experience/'],['Certificates','/certificates/'],['Accomplishments','/accomplishments/'],['About','/about/'],['Contact','/contact/'],['PujoAtlas','/projects/pujoatlas/'],['GhostTrail','/projects/ghosttrail/'],['CommitArchaelogy','/projects/commitarchaeology/'],['Salary Predictor','/projects/salary-predictor/']];const repoBase=location.pathname.startsWith('/portfolio/')?'/portfolio':'';destinations.forEach(x=>{if(x[1].startsWith('/')&&!x[1].startsWith('//'))x[1]=repoBase+x[1]});function openPalette(){if(!dlg)return;dlg.showModal();input.focus();render('')}function render(q){const found=destinations.filter(x=>x[0].toLowerCase().includes(q.toLowerCase()));results.innerHTML=found.map(x=>`<a href="${x[1]}">${x[0]} <span>↗</span></a>`).join('')}trigger?.addEventListener('click',openPalette);input?.addEventListener('input',e=>render(e.target.value));document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}if(e.key==='Escape'&&dlg?.open)dlg.close()});render('');document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.project-grid .project').forEach(c=>c.hidden=b.dataset.filter!=='all'&&!c.textContent.toUpperCase().includes(b.dataset.filter))}));
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const body = document.body;
+  const root = body.dataset.root || './';
+  const menu = document.querySelector('.menu-toggle');
+  const mobile = document.querySelector('#mobile-nav');
+  const closeMenu = () => {
+    if (!menu || !mobile || mobile.hidden) return;
+    mobile.hidden = true;
+    menu.setAttribute('aria-expanded', 'false');
+    menu.focus();
+  };
+  menu?.addEventListener('click', () => {
+    const opening = mobile?.hidden;
+    if (!mobile) return;
+    mobile.hidden = !opening;
+    menu.setAttribute('aria-expanded', String(Boolean(opening)));
+    if (opening) mobile.querySelector('a')?.focus();
+  });
+  mobile?.addEventListener('click', (event) => {
+    if (event.target instanceof HTMLAnchorElement) {
+      if (new URL(event.target.href).pathname === new URL(root, location.href).pathname) sessionStorage.setItem('portfolio-skip-intro', '1');
+      closeMenu();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+  document.querySelectorAll('.primary-nav a, .site-head .brand, .site-foot .brand').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (link instanceof HTMLAnchorElement && new URL(link.href).pathname === new URL(root, location.href).pathname) sessionStorage.setItem('portfolio-skip-intro', '1');
+    });
+  });
 
-const home=document.querySelector('main#home');
-if(home&&!document.querySelector('.folder-index')){const routes=[['Projects','projects'],['Experience','experience'],['Certificates','certificates'],['Accomplishments','accomplishments'],['About','about'],['Contact','contact']];const section=document.createElement('section');section.className='section wrap folder-index';section.innerHTML='<div class="section-head"><p class="kicker">00 / THE PORTFOLIO</p><h2>Choose your <em>direction.</em></h2><p class="section-intro">Six folders. Start wherever your curiosity takes you.</p></div><div class="folder-grid"></div>';routes.forEach(([name,path],i)=>{const a=document.createElement('a');a.className='folder-tile';a.href=path+'/';a.innerHTML=`<small>0${i+1} / FOLDER</small><b>${name}</b><span>OPEN ↗</span>`;section.querySelector('.folder-grid').append(a)});home.insertBefore(section,document.querySelector('#projects'))}
-document.querySelectorAll('.pick-card').forEach(card=>card.addEventListener('click',event=>{event.preventDefault();document.querySelectorAll('.pick-card').forEach(item=>item.classList.toggle('selected',item===card));document.querySelector('.picker-cards')?.classList.add('has-selection');const destination=new URL(card.href);setTimeout(()=>location.assign(destination.href),420)}));
-const landingShutter=document.querySelector('#shutter');if(landingShutter){const goToCards=()=>{landingShutter.hidden=true;document.querySelector('#picker')?.classList.add('picker-open')};landingShutter.addEventListener('wheel',event=>{if(event.deltaY>0)goToCards()},{passive:true});let touchY=0;landingShutter.addEventListener('touchstart',event=>{touchY=event.changedTouches[0].clientY},{passive:true});landingShutter.addEventListener('touchend',event=>{if(touchY-event.changedTouches[0].clientY>35)goToCards()},{passive:true})}
-document.querySelectorAll('.wheel-center').forEach(center=>{const wheel=center.closest('.contact-wheel');const links=[...wheel.querySelectorAll('.wheel-link')];center.addEventListener('click',event=>{event.preventDefault();const open=wheel.classList.toggle('is-open');center.setAttribute('aria-expanded',String(open));if(open)links[0]?.focus()});wheel.addEventListener('keydown',event=>{if(event.key==='Escape'){wheel.classList.remove('is-open');center.setAttribute('aria-expanded','false');center.focus()}else if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();const at=links.indexOf(document.activeElement),step=event.key==='ArrowRight'?1:-1;links[(at+step+links.length)%links.length]?.focus()}})});
-document.querySelector('#command-search')?.addEventListener('keydown',event=>{if(event.key!=='ArrowDown'&&event.key!=='ArrowUp')return;const links=[...document.querySelectorAll('#command-results a')];if(!links.length)return;event.preventDefault();const at=links.indexOf(document.activeElement),step=event.key==='ArrowDown'?1:-1;links[(at+step+links.length)%links.length].focus()});
+  // The entry is shown on a fresh Home entry only. Normal category navigation stays immediate.
+  const intro = document.querySelector('#intro');
+  document.querySelector('#invert-toggle')?.addEventListener('click', (event) => {
+    const button = event.currentTarget;
+    const shutter = document.querySelector('#shutter');
+    const inverted = shutter?.classList.toggle('inverted') ?? false;
+    button.setAttribute('aria-pressed', String(inverted));
+    button.textContent = inverted ? 'RESTORE' : 'INVERT';
+  });
+  const isHome = location.pathname.replace(/\/$/, '').endsWith('/portfolio') || location.pathname === '/' || location.pathname.endsWith('/portfolio/');
+  const skipIntro = sessionStorage.getItem('portfolio-skip-intro') === '1';
+  if (intro && isHome && !skipIntro) {
+    intro.classList.add('intro-active');
+    document.documentElement.classList.add('has-intro');
+    const shutter = intro.querySelector('#shutter');
+    const picker = intro.querySelector('#picker');
+    const enterPicker = intro.querySelector('.enter-picker');
+    const finish = () => {
+      intro.classList.add('intro-done');
+      document.documentElement.classList.remove('has-intro');
+      window.setTimeout(() => intro.remove(), reduceMotion ? 0 : 280);
+      document.querySelector('main h1')?.focus({ preventScroll: true });
+    };
+    const openPicker = () => {
+      shutter?.setAttribute('aria-hidden', 'true');
+      picker?.classList.add('picker-open');
+      picker?.removeAttribute('aria-hidden');
+      picker?.querySelector('.pick-card')?.focus({ preventScroll: true });
+    };
+    intro.querySelector('.skip-intro')?.addEventListener('click', finish);
+    enterPicker?.addEventListener('click', openPicker);
+    intro.querySelector('.close-picker')?.addEventListener('click', () => {
+      picker?.classList.remove('picker-open');
+      picker?.setAttribute('aria-hidden', 'true');
+      shutter?.removeAttribute('aria-hidden');
+      enterPicker?.focus();
+    });
+    intro.querySelectorAll('.pick-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        intro.querySelectorAll('.pick-card').forEach((item) => item.classList.remove('selected'));
+        card.classList.add('selected');
+      });
+    });
+    // Automatically move to the picker after the shutter settles; visitors can skip immediately.
+    window.setTimeout(openPicker, reduceMotion ? 0 : 1200);
+  } else if (intro) {
+    intro.remove();
+    document.documentElement.classList.remove('has-intro');
+  }
+
+  // One shared, accessible three-choice state model for all eight combinations.
+  const art = document.querySelector('#look-art');
+  const checks = [...document.querySelectorAll('.look-checks input[type="checkbox"]')];
+  if (art && checks.length) {
+    const stateText = document.createElement('p');
+    stateText.className = 'look-state';
+    stateText.setAttribute('aria-live', 'polite');
+    art.replaceChildren(stateText);
+    const labels = { impact: 'Impactful work', meaning: 'Meaningful work', diverse: 'Diverse team of talented folks' };
+    const update = () => {
+      const selected = checks.filter((item) => item.checked).map((item) => item.value);
+      const key = selected.length ? selected.join('-') : 'none';
+      art.dataset.state = key;
+      art.setAttribute('aria-label', `${selected.length} of 3 qualities selected: ${selected.length ? selected.map((value) => labels[value]).join(', ') : 'none'}`);
+      stateText.textContent = `${selected.length} / 3 SELECTED`;
+      art.style.setProperty('--look-count', selected.length);
+      art.classList.toggle('single-selection', selected.length === 1);
+      art.style.backgroundImage = selected.length === 0 ? 'url("../assets/look-for/zero.jpg")' : selected.length === 2 ? 'url("../assets/look-for/two.jpg")' : selected.length === 3 ? 'url("../assets/look-for/three.jpg")' : 'none';
+    };
+    checks.forEach((item) => item.addEventListener('change', update));
+    update();
+  }
+
+  // Scroll reveals never hide content if scripting or IntersectionObserver is unavailable.
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.section, .project, .resume-summary article, .case-block').forEach((element) => {
+      element.classList.add('reveal');
+      observer.observe(element);
+    });
+  }
+
+  // Dialog search, when the home document includes the quick-navigation control.
+  const dialog = document.querySelector('#command-dialog');
+  const trigger = document.querySelector('.palette-trigger');
+  const search = document.querySelector('#command-search');
+  const results = document.querySelector('#command-results');
+  if (dialog && trigger && search && results) {
+    const choices = [
+      ['Home', root], ['About', `${root}about/`], ['Resume', `${root}resume/`], ['Connect', `${root}connect/`],
+      ['Projects', `${root}projects/`], ['Experience', `${root}experience/`], ['Certificates', `${root}certificates/`], ['Accomplishments', `${root}accomplishments/`],
+    ];
+    trigger.addEventListener('click', () => { dialog.showModal(); search.focus(); });
+    dialog.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
+    const render = () => {
+      const value = search.value.toLowerCase().trim();
+      results.replaceChildren(...choices.filter(([label]) => label.toLowerCase().includes(value)).map(([label, href]) => {
+        const link = document.createElement('a'); link.href = href; link.textContent = label; return link;
+      }));
+    };
+    search.addEventListener('input', render); render();
+    dialog.addEventListener('close', () => trigger.focus());
+  }
+})();
