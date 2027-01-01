@@ -60,11 +60,13 @@ export type VolvelleProps = {
   onChoose?: (item: VolvelleItem, action: VolvelleAction | null) => void;
   /** Translations for the trigger, center prompt, shortcut and menu. */
   labels?: Partial<typeof volvelleMessages>;
+  /** Show the full wheel on mount without moving keyboard focus. */
+  openOnMount?: boolean;
   /** Classes for the square wheel container. */
   className?: string;
 };
 
-export function Volvelle({ items, value, defaultValue, onChoose, labels, className }: VolvelleProps) {
+export function Volvelle({ items, value, defaultValue, onChoose, labels, className, openOnMount = false }: VolvelleProps) {
   const host = useRef<HTMLDivElement>(null);
   const wheel = useRef<Wheel | null>(null);
   const [open, setOpen] = useState(false);
@@ -76,7 +78,10 @@ export function Volvelle({ items, value, defaultValue, onChoose, labels, classNa
   const t = useMessages("volvelle", volvelleMessages, labels);
   const reduced = useReducedMotion();
   const hover = useHoverCapable();
-  useDismiss(open, () => wheel.current?.hide(null), host, { focusOutside: true });
+  useDismiss(open, () => wheel.current?.hide(null), host, {
+    focusOutside: !openOnMount,
+    outsidePress: !openOnMount,
+  });
 
   const settings = {
     items,
@@ -105,12 +110,13 @@ export function Volvelle({ items, value, defaultValue, onChoose, labels, classNa
       },
     });
     wheel.current = instance;
+    if (openOnMount) instance.show(false, false);
     return () => {
       instance.destroy();
       wheel.current = null;
       setOpen(false);
     };
-  }, [empty]);
+  }, [empty, openOnMount]);
 
   if (empty) return null;
   return (

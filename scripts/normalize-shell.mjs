@@ -27,9 +27,11 @@ for (const file of await pages(root)) {
   html = headerPattern.test(html) ? html.replace(headerPattern, header) : html.replace(/<body\b[^>]*>/, (opening) => `${opening}${header}`);
   html = footerPattern.test(html) ? html.replace(footerPattern, footer) : html.replace("</body>", `${footer}</body>`);
   html = html.replace(/<body(?![^>]*data-root)([^>]*)>/, `<body data-root="${base}"${"$1"}>`);
+  const page = relative === "index.html" ? "home" : relative.startsWith("projects/") ? "projects" : relative.startsWith("experience/") ? "experience" : relative.startsWith("about/") ? "about" : relative.startsWith("resume/") ? "resume" : relative.startsWith("connect/") || relative.startsWith("contact/") ? "connect" : relative.startsWith("certificates/") ? "certificates" : relative.startsWith("accomplishments/") ? "accomplishments" : "home";
+  html = html.replace(/<body\b[^>]*>/, (opening) => opening.includes("data-route=") ? opening : opening.replace(">", ` data-route="${page}">`));
   html = html.replace(/<script src="[^" ]*site\.js[^" ]*"(?: defer)?><\/script>/, `<script type="module" src="${base}site.js"></script>`);
   html = html.replace(/<script src="[^" ]*script\.js[^" ]*"><\/script>/g, "");
-  if (relative === "connect/index.html" || relative === "contact/index.html") {
+  if (relative === "index.html" || relative === "connect/index.html" || relative === "contact/index.html") {
     html = html.replace(/<link rel="stylesheet" href="[^"]*volvelle\.css">/g, "").replace(/<script type="module" src="[^"]*contact\/main\.tsx"><\/script>/g, "");
     html = html.replace("</head>", `<link rel="stylesheet" href="${base}src/contact/volvelle.css"></head>`);
     html = html.replace("</body>", `<script type="module" src="${base}src/contact/main.tsx"></script></body>`);

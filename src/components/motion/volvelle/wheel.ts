@@ -474,7 +474,7 @@ export class Wheel {
 
   // ————— state —————
 
-  show(keyboard = false) {
+  show(keyboard = false, focus = true) {
     if (this.open) return;
     this.open = true;
     const { s } = this;
@@ -486,7 +486,7 @@ export class Wheel {
     this.card(1, this.face());
     this.describe();
     if (keyboard) this.point({ item: this.value, action: -1 }, null);
-    this.menu.focus({ preventScroll: true });
+    if (focus) this.menu.focus({ preventScroll: true });
     this.opts.onOpen(true);
     this.wake();
   }

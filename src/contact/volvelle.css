@@ -4,10 +4,12 @@
   --muted-foreground: var(--light-grey);
   --primary: var(--white);
   --primary-foreground: var(--black);
+  --v-ring: #3a3a3a;
+  --v-scale: #bdbdbd;
   --v-size: min(520px, 78vw);
   margin-inline: auto;
 }
-.volvelle .v-piece { fill: #242424; }
+.volvelle .v-piece { fill: #3a3a3a; }
 .volvelle .v-hub { fill: #111; }
 .volvelle .v-ticks { stroke: #777; }
 .volvelle .v-note, .volvelle .v-key-text { fill: #ccc; }

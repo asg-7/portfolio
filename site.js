@@ -86,20 +86,19 @@
   const art = document.querySelector('#look-art');
   const checks = [...document.querySelectorAll('.look-checks input[type="checkbox"]')];
   if (art && checks.length) {
-    const stateText = document.createElement('p');
-    stateText.className = 'look-state';
+    const stateText = art.querySelector('.look-state') ?? document.createElement('p');
+    stateText.className = 'look-state visually-hidden';
     stateText.setAttribute('aria-live', 'polite');
-    art.replaceChildren(stateText);
+    if (!stateText.isConnected) art.append(stateText);
     const labels = { impact: 'Impactful work', meaning: 'Meaningful work', diverse: 'Diverse team of talented folks' };
     const update = () => {
       const selected = checks.filter((item) => item.checked).map((item) => item.value);
       const key = selected.length ? selected.join('-') : 'none';
       art.dataset.state = key;
       art.setAttribute('aria-label', `${selected.length} of 3 qualities selected: ${selected.length ? selected.map((value) => labels[value]).join(', ') : 'none'}`);
-      stateText.textContent = `${selected.length} / 3 SELECTED`;
+      stateText.textContent = `${selected.length} of 3 qualities selected`;
       art.style.setProperty('--look-count', selected.length);
-      art.classList.toggle('single-selection', selected.length === 1);
-      art.style.backgroundImage = selected.length === 0 ? 'url("../assets/look-for/zero.jpg")' : selected.length === 2 ? 'url("../assets/look-for/two.jpg")' : selected.length === 3 ? 'url("../assets/look-for/three.jpg")' : 'none';
+      art.classList.toggle('has-selection', selected.length > 0);
     };
     checks.forEach((item) => item.addEventListener('change', update));
     update();

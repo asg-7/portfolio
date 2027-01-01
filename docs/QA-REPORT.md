@@ -3,7 +3,7 @@
 ## Automated checks
 
 - `npm run typecheck` — passed.
-- `npm test` — passed, 8 tests.
+- `npm test` — passed, 13 tests after this refinement.
 - `npm run build` — passed; generated static route pages and the contact wheel bundle in `dist/`.
 - `npm audit --audit-level=high` — passed; 0 vulnerabilities reported.
 - `git diff --check` — passed after normalizing generated HTML whitespace.
@@ -13,7 +13,11 @@
 - Opened every production route directly at a 320 px viewport. All 14 pages had one H1 and no horizontal overflow.
 - Checked the shared navigation and mobile menu at 390 px. The menu opens and closes, and focus returns to the menu trigger.
 - Checked the Contact Volvelle at desktop and mobile widths. The center label is fully visible, Escape closes the wheel and returns focus, and the four destinations are available as direct links in the required order: Mail, LinkedIn, Instagram, GitHub.
-- Checked the About interaction on mobile: selecting a quality updates its state and accessible label.
+- Checked the About interaction on mobile: selecting a quality updates its state and accessible label. The full painting remains visible for all selection combinations.
+- Checked the homepage title on one line at 320 px, and confirmed the page has no horizontal overflow at that width.
+- Checked homepage links for Projects, Experience and Connect and the full Volvelle mounting point on Home.
+- Checked route-specific cross-document View Transition definitions and reduced-motion overrides.
+- Updated the shared Volvelle to open by default on Home and Connect while leaving keyboard focus on the page; outside clicks on Home do not collapse it while visitors use the intro.
 - Visually checked the homepage intro and card picker at a 320 px viewport.
 
 ## Content and remaining materials
@@ -24,4 +28,4 @@
 
 ## Delivery state
 
-The work is on the local branch `codex/monochrome-portfolio-rebuild`. GitHub Pages is configured to build `dist/` from `main`; this branch has not been pushed and no deployment was started.
+The refinement is prepared for `main`; GitHub Pages is configured to build `dist/` from `main`. The deployment result will be recorded after the push.

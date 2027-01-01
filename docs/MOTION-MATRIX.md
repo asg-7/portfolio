@@ -6,11 +6,12 @@
 | Skip intro | shutter/card shell recedes | immediate | CSS/Web Animations |
 | Shutter star/die | restrained axis rotation and neutral highlight while visible | static artwork | CSS |
 | Picker hover/focus/press/select | lift, outline and selected card emphasis | outline and immediate selection | CSS |
-| Route navigation | outgoing content short fade/translate then incoming reveal | immediate | View Transitions API with CSS fallback |
+| Route navigation | About sweep, project clip, experience stack, Connect orbit, certificates rise, accomplishments diagonal, Home cover; header/footer remain stable | immediate | cross-document View Transitions API; native navigation fallback |
+| Home pathway cards | three responsive cards link to Projects, Experience and Connect; hover/focus lifts the card and moves its arrow | outline/instant state | CSS transitions |
 | Header and mobile menu | active marker glide; panel and link stagger | immediate open/close, focus retained | CSS/Web Animations |
 | Project cards | image mask/scale and metadata reveal | static media with focus/press feedback | CSS/IntersectionObserver |
-| What I Look For | state composition crossfade/translate for all 8 combinations | immediate state replacement | CSS |
-| Volvelle | source spring, radial pointer and keyboard motion | source-provided reduced mode | Uploaded Volvelle engine only |
+| What I Look For | full painting remains present through all eight combinations; checkboxes carry selection state | immediate state replacement | CSS and checkbox interaction |
+| Volvelle on Home and Connect | same source spring, radial pointer and keyboard motion on both routes | source-provided reduced mode | Uploaded Volvelle engine only |
 | Links/buttons | underline, contrast and pressed feedback | immediate feedback | CSS |
 | Resume link | native download and pressed feedback; no fake progress | same | native anchor/CSS |
 | Scroll reveal | short opacity/translate, content visible if JS absent | no reveal animation | IntersectionObserver/CSS |

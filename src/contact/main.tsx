@@ -10,11 +10,12 @@ const destinations = [
   { id: "github", name: "GitHub", key: "G", value: "CODE", note: "Explore repositories", icon: ICONS.files, actions: [], url: "https://github.com/asg-7" },
 ] satisfies (VolvelleItem & { url: string })[];
 
-const root = document.querySelector<HTMLElement>("#contact-volvelle");
-if (root) {
+const roots = document.querySelectorAll<HTMLElement>("#contact-volvelle, #home-contact-volvelle");
+roots.forEach((root) => {
   createRoot(root).render(
     <Volvelle
       items={destinations}
+      openOnMount
       labels={{ question: "LET'S CONNECT", menu: "Contact destinations" }}
       onChoose={(item) => {
         const destination = destinations.find((entry) => entry.id === item.id);
@@ -24,4 +25,4 @@ if (root) {
       }}
     />,
   );
-}
+});
