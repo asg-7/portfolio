@@ -30,4 +30,4 @@
 
 ## Delivery state
 
-This QA record will be updated with the new GitHub Pages workflow result after the current refinement is pushed.
+The refinement was pushed to main at 900307. GitHub Pages workflow run [#22](https://github.com/asg-7/portfolio/actions/runs/53176829968) completed successfully.
