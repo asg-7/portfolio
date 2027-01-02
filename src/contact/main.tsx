@@ -10,7 +10,7 @@ const destinations = [
   { id: "github", name: "GitHub", key: "G", value: "CODE", note: "Explore repositories", icon: ICONS.files, actions: [], url: "https://github.com/asg-7" },
 ] satisfies (VolvelleItem & { url: string })[];
 
-const roots = document.querySelectorAll<HTMLElement>("#contact-volvelle, #home-contact-volvelle, #look-contact-volvelle");
+const roots = document.querySelectorAll<HTMLElement>("#contact-volvelle, #home-contact-volvelle");
 roots.forEach((root) => {
   createRoot(root).render(
     <Volvelle

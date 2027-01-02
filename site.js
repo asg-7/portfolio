@@ -84,38 +84,33 @@
     document.documentElement.classList.remove('has-intro');
   }
 
-  // One shared, accessible three-choice state model for all eight combinations.
+  // Reveal the same painting and open the contact menu after all choices.
   const art = document.querySelector('#look-art');
   const checks = [...document.querySelectorAll('.look-checks input[type="checkbox"]')];
   if (art && checks.length) {
-    const stateText = art.querySelector('.look-state') ?? document.createElement('p');
+    const stateText = document.querySelector('.look-state') ?? document.createElement('p');
     stateText.className = 'look-state visually-hidden';
     stateText.setAttribute('aria-live', 'polite');
     if (!stateText.isConnected) art.append(stateText);
-    const labels = { impact: 'Impactful work', meaning: 'Meaningful work', diverse: 'Diverse team of talented folks' };
-    const pictures = ['../assets/look-for/zero.jpg', '../assets/look-for/one.jpg', '../assets/look-for/two.jpg', '../assets/look-for/three.jpg'];
-    pictures.forEach((source) => { const preload = new Image(); preload.src = source; });
-    let artChangeTimer = 0;
     const update = () => {
       const selected = checks.filter((item) => item.checked).map((item) => item.value);
       const key = selected.length ? selected.join('-') : 'none';
-      const image = art.querySelector('.look-painting');
       art.dataset.state = key;
       art.dataset.count = String(selected.length);
-      art.setAttribute('aria-label', `${selected.length} of 3 qualities selected: ${selected.length ? selected.map((value) => labels[value]).join(', ') : 'none'}`);
+      art.classList.toggle('has-selection', selected.length > 0);
+      art.setAttribute('aria-label', selected.length ? 'A painted woodland scene with a small figure and flowers' : 'Painting will appear when a quality is selected');
       stateText.textContent = `${selected.length} of 3 qualities selected`;
-      if (image instanceof HTMLImageElement && !image.getAttribute('src')?.endsWith(pictures[selected.length])) {
-        window.clearTimeout(artChangeTimer);
-        art.classList.add('art-changing');
-        image.src = pictures[selected.length];
-        image.alt = `${selected.length} of 3 qualities selected in the What I Look For illustration`;
-        artChangeTimer = window.setTimeout(() => art.classList.remove('art-changing'), reduceMotion ? 0 : 220);
+      const menu = document.querySelector('.look-connect-menu');
+      if (menu instanceof HTMLDetailsElement) {
+        const allSelected = selected.length === checks.length;
+        if (allSelected && menu.hidden) {
+          menu.hidden = false;
+          menu.open = true;
+        } else if (!allSelected) {
+          menu.open = false;
+          menu.hidden = true;
+        }
       }
-      const banner = art.querySelector('.look-connect-banner');
-      const allSelected = selected.length === 3;
-      art.classList.toggle('all-selected', allSelected);
-      banner?.setAttribute('aria-hidden', String(!allSelected));
-      if (banner instanceof HTMLElement) banner.inert = !allSelected;
     };
     checks.forEach((item) => item.addEventListener('change', update));
     update();

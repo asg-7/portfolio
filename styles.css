@@ -168,3 +168,37 @@ body[data-route="accomplishments"]>main{view-transition-name:route-accomplishmen
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags .tag{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid #444;border-radius:999px;background:#222;color:#ddd;font:500 12px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 @media(max-width:680px){.experience-item{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 0}.experience-logo{width:100px;height:52px}.experience-item .experience-role header{align-items:flex-start;flex-direction:column;gap:2px}.experience-role-date{font-size:12px}.experience-item .experience-company{margin-bottom:10px}}
+
+/* Organization marks retain their original colors and share a fixed space. */
+.experience-logo{width:128px;height:68px;padding:7px;background:#202020;border:1px solid #383838;border-radius:6px}
+.experience-logo img{filter:none;max-width:100%;max-height:100%;width:auto;height:auto}
+.experience-meta{display:flex;flex-direction:column;align-items:flex-start}
+.experience-duration em{white-space:nowrap}
+
+/* The About drawing is a single image with a small contact menu. */
+.look-card{align-items:center;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr)}
+.look-heading{font:500 clamp(2rem,4vw,3.5rem)/1.05 var(--display);margin:0 0 22px}
+.look-checks .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.look-checks{gap:4px;margin:0}
+.look-checks label{gap:12px;min-height:48px;border-bottom:1px solid #333;font-size:17px}
+.look-checks label span{position:relative}
+.look-checks label span:after{content:"";position:absolute;left:0;right:0;top:52%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.look-checks input:checked+span:after{transform:scaleX(1)}
+.look-visual{min-height:0;aspect-ratio:1.05;display:grid;place-items:center;padding:clamp(12px,3vw,36px);background:#111;border:1px solid #333}
+.look-visual:before{display:none}
+.look-painting{width:100%;height:100%;max-height:540px;object-fit:contain;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
+.look-visual.has-selection .look-painting{opacity:1;transform:none}
+.look-connect-menu{margin-top:20px;width:min(260px,100%)}
+.look-connect-menu[hidden]{display:none}
+.look-connect-menu summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;border:1px solid #555;border-radius:28px;padding:8px 12px;font-size:15px;background:#191919}
+.look-connect-menu summary::-webkit-details-marker{display:none}
+.look-blob{display:block;width:26px;height:26px;flex:none;background:#ddd;border-radius:44% 56% 60% 40% / 52% 38% 62% 48%;animation:look-blob-move 3s ease-in-out infinite alternate}
+.look-menu-arrow{margin-left:auto;transition:transform .2s ease}
+.look-connect-menu[open] .look-menu-arrow{transform:rotate(180deg)}
+.look-connect-menu nav{display:grid;gap:2px;padding:8px 10px;margin-top:5px;border:1px solid #444;border-radius:14px;background:#191919;transform-origin:top;animation:look-menu-drop .25s ease both}
+.look-connect-menu nav a{padding:5px 8px;font-size:14px;border-radius:6px}
+.look-connect-menu nav a:hover{background:#303030}
+@keyframes look-blob-move{to{border-radius:60% 40% 42% 58% / 38% 61% 39% 62%;transform:rotate(12deg)}}
+@keyframes look-menu-drop{from{opacity:0;transform:translateY(-5px) scaleY(.88)}to{opacity:1;transform:none}}
+@media(max-width:680px){.look-card{grid-template-columns:minmax(0,1fr)}.look-visual{aspect-ratio:1;min-height:0}.experience-logo{width:128px;height:68px}}
+@media(prefers-reduced-motion:reduce){.look-blob,.look-connect-menu nav{animation:none}.look-painting,.look-checks label span:after{transition:none}}

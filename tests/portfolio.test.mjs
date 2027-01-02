@@ -41,13 +41,14 @@ test("home keeps the name on one line and provides three animated route cards", 
 test("What I Look For keeps the full painting available for every selection", async () => {
   const html = await readFile(path.join(root, "about/index.html"), "utf8");
   const script = await readFile(path.join(root, "site.js"), "utf8");
-  assert.match(html, /look-painting[^>]+zero\.jpg/);
+  assert.match(html, /look-painting[^>]+painting-color\.png/);
   assert.match(html, /Impactful work[\s\S]*Meaningful work[\s\S]*Diverse team of talented folks/);
-  assert.match(script, /zero\.jpg[\s\S]*one\.jpg[\s\S]*two\.jpg[\s\S]*three\.jpg/);
-  assert.match(script, /all-selected/);
+  assert.match(script, /has-selection/);
+  assert.match(html, /class="look-connect-menu" hidden/);
+  assert.match(script, /menu\.open = true/);
   assert.doesNotMatch(html, /Good work has|a point of view/);
   assert.doesNotMatch(script, /backgroundImage\s*=\s*selected\.length/);
-  for (const state of ["zero.jpg", "one.jpg", "two.jpg", "three.jpg"]) await access(path.join(root, "assets/look-for", state));
+  await access(path.join(root, "assets/look-for/painting-color.png"));
 });
 
 test("the same Volvelle is present on home and Connect without duplicate link rows", async () => {
@@ -57,9 +58,9 @@ test("the same Volvelle is present on home and Connect without duplicate link ro
   assert.match(home, /id="home-contact-volvelle"/);
   assert.match(connect, /id="contact-volvelle"/);
   assert.doesNotMatch(connect, /contact-fallback|four ways in/);
-  assert.match(entry, /#contact-volvelle, #home-contact-volvelle, #look-contact-volvelle/);
-  assert.match(await readFile(path.join(root, "about/index.html"), "utf8"), /id="look-contact-volvelle"/);
-  assert.match(await readFile(path.join(root, "scripts/normalize-shell.mjs"), "utf8"), /relative === "about\/index\.html"/);
+  assert.match(entry, /#contact-volvelle, #home-contact-volvelle/);
+  assert.doesNotMatch(await readFile(path.join(root, "about/index.html"), "utf8"), /id="look-contact-volvelle"/);
+  assert.doesNotMatch(await readFile(path.join(root, "scripts/normalize-shell.mjs"), "utf8"), /relative === "about\/index\.html"/);
   assert.match(entry, /openOnMount/);
   assert.match(await readFile(path.join(root, "src/components/motion/volvelle.tsx"), "utf8"), /instance\.show\(false, false\)/);
   assert.match(await readFile(path.join(root, "src/components/motion/volvelle.tsx"), "utf8"), /outsidePress: !openOnMount/);
@@ -119,7 +120,7 @@ test("production pages have no certificate placeholders or editorial scaffolding
   for (const route of routeFiles) assert.doesNotMatch(await readFile(path.join(root, route), "utf8"), phrases, route);
 });
 
-test("palette literals are neutral and supplied look-for art is grayscale", async () => {
+test("palette literals are neutral and the look-for painting is available", async () => {
   for (const file of ["styles.css", "src/contact/volvelle.css"]) {
     const text = await readFile(path.join(root, file), "utf8");
     for (const color of text.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []) {
@@ -130,7 +131,7 @@ test("palette literals are neutral and supplied look-for art is grayscale", asyn
       assert.equal(hex.slice(2, 4), hex.slice(4, 6), `${file} has colored value ${color}`);
     }
   }
-  for (const name of ["zero.jpg", "one.jpg", "two.jpg", "three.jpg"]) {
+  for (const name of ["painting-color.png"]) {
     const bytes = await readFile(path.join(root, "assets/look-for", name));
     assert.ok(bytes.length > 1000, `${name} is missing or empty`);
   }
@@ -150,9 +151,9 @@ test("all production route files are copied into the build output", async () => 
   await access(path.join(root, "dist"));
   for (const route of routeFiles) await access(path.join(root, "dist", route));
   await access(path.join(root, "dist", "Anubhav_Sengupta_Technical_Resume.pdf"));
-  await access(path.join(root, "dist", "assets/look-for/zero.jpg"));
+  await access(path.join(root, "dist", "assets/look-for/painting-color.png"));
   const builtAssets = await readdir(path.join(root, "dist", "assets"));
-  for (const state of ["zero.jpg", "one.jpg", "two.jpg", "three.jpg"]) await access(path.join(root, "dist/assets/look-for", state));
+  await access(path.join(root, "dist/assets/look-for/painting-color.png"));
 });
 
 test("local links resolve to a file or directory in the repository", async () => {

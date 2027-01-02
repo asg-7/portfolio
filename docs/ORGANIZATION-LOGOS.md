@@ -1,20 +1,20 @@
 # Organization marks
 
-Marks are displayed in grayscale on a light tile to match the portfolio. The organizations retain their respective marks. The source files are stored in `assets/organizations/` so the site does not depend on external image requests.
+The experience pages display color marks in a consistent space below each duration. The image files are stored in `assets/organizations/`.
 
 | Organization | Source |
-|---|---|
+| --- | --- |
 | National Service Scheme | [Government logo on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:National_Service_Scheme_logo.svg) |
-| KIIT International MUN | [ICEMUN partner page](https://www.icemun.org/sponsors.html), which identifies the KIITMUN mark |
-| School of Electronics Engineering, KIIT DU | KIIT institutional mark supplied by the portfolio owner; no separate school mark was verified |
-| Machine Intelligence for Research & Innovation | [MAiTRI 2025 official proceedings cover](https://maitri.stemrs.in/MAiTRI2025/downloads/BoA.pdf), cropped to the conference emblem |
-| Kreative Eye | Image supplied by the portfolio owner; [KIIT Student Activity Centre society page](https://ksac.kiit.ac.in/k-societies/kreative-eye/) confirms the organization |
-| India Semiconductor Workforce Development Program | [Official program brochure](https://iisc-iswdp.org/pdf/iswdp.pdf), cropped to program artwork and title; no standalone program emblem was verified |
+| KIIT International MUN | [LinkedIn organization page](https://www.linkedin.com/company/kiit-international-mun/) |
+| School of Electronics Engineering, KIIT DU | KIIT mark supplied by the portfolio owner. The [school has a LinkedIn page](https://www.linkedin.com/school/electronicskiit/), but its separate logo was unavailable for retrieval. |
+| Machine Intelligence for Research & Innovation | [MAiTRI 2025 official proceedings cover](https://maitri.stemrs.in/MAiTRI2025/downloads/BoA.pdf), cropped to the conference emblem. The role's organization identity could not be independently confirmed. |
+| Kreative Eye | [LinkedIn organization page](https://www.linkedin.com/company/kreativeeye-kiit/) |
+| India Semiconductor Workforce Development Program | [LinkedIn organization page](https://www.linkedin.com/company/iswdp/), using its displayed Samsung and Synopsys mark |
 | Tata Steel Downstream Products Limited | [TSDPL website header](https://www.tsdpl.in/assets/images/main_logo.svg) |
-| KIIT FEST | [Official KIIT Fest wordmark](https://www.kiitfest.org/assets/kiitfest-wordmark.avif) |
-| Shrihari Mahalaxmi Industries | [Official company mark](https://shriharimahalaxmi.com/assets/images/logo/mahalaxmi-logo.png) |
+| KIIT FEST | [LinkedIn organization page](https://www.linkedin.com/company/kiit-fest/) |
+| Shrihari Mahalaxmi Industries | [LinkedIn organization page](https://www.linkedin.com/company/shrihari-mahalaxmi-industries-pvt-ltd/) |
 | Blinkit | [Website wordmark on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blinkit_logo.svg) |
 | KIIT University | Image supplied by the portfolio owner |
 | Elevate Labs | Image supplied by the portfolio owner |
-| Internshala | Image supplied by the portfolio owner; [official website](https://internshala.com/) |
-| Johns Electric Company | [Official company mark](https://www.johnselectric.in/img/johns-full-logo.svg) |
+| Internshala | Image supplied by the portfolio owner |
+| Johns Electric Company | [Company logo supplied by the portfolio owner](https://www.johnselectric.in/img/johns-full-logo.svg) |

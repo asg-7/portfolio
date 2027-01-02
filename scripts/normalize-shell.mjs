@@ -31,7 +31,7 @@ for (const file of await pages(root)) {
   html = html.replace(/<body\b[^>]*>/, (opening) => opening.includes("data-route=") ? opening : opening.replace(">", ` data-route="${page}">`));
   html = html.replace(/<script src="[^" ]*site\.js[^" ]*"(?: defer)?><\/script>/, `<script type="module" src="${base}site.js"></script>`);
   html = html.replace(/<script src="[^" ]*script\.js[^" ]*"><\/script>/g, "");
-  if (relative === "index.html" || relative === "connect/index.html" || relative === "contact/index.html" || relative === "about/index.html") {
+  if (relative === "index.html" || relative === "connect/index.html" || relative === "contact/index.html") {
     html = html.replace(/<link rel="stylesheet" href="[^"]*volvelle\.css">/g, "").replace(/<script type="module" src="[^"]*contact\/main\.tsx"><\/script>/g, "");
     html = html.replace("</head>", `<link rel="stylesheet" href="${base}src/contact/volvelle.css"></head>`);
     html = html.replace("</body>", `<script type="module" src="${base}src/contact/main.tsx"></script></body>`);
