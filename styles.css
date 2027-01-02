@@ -145,3 +145,26 @@ body[data-route="accomplishments"]>main{view-transition-name:route-accomplishmen
 .look-connect-banner #look-contact-volvelle{width:190px;height:190px;flex:0 0 190px;display:grid;place-items:center}
 .look-connect-banner #look-contact-volvelle .volvelle{--v-size:180px;width:180px;height:180px}
 @media(max-width:680px){.look-connect-banner{min-height:unset;gap:4px;flex-direction:column;padding:10px}.look-connect-banner #look-contact-volvelle{width:min(170px,58vw);height:min(170px,58vw);flex-basis:auto}.look-connect-banner #look-contact-volvelle .volvelle{--v-size:min(165px,56vw);width:min(165px,56vw);height:min(165px,56vw)}}
+
+/* Experience entries use one type system and keep the date and mark together. */
+.experience-list{display:grid;gap:0;min-width:0}
+.experience-item{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;padding:24px 8px 24px 0;border-top:1px solid var(--line-subtle);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-width:0}
+.experience-item:last-child{border-bottom:1px solid var(--line-subtle)}
+.experience-meta,.experience-content,.experience-role{min-width:0}
+.experience-duration{margin:0 0 10px;line-height:1.45}
+.experience-duration em{font-size:15px;font-weight:600;font-style:italic;color:#ddd}
+.experience-logo{width:112px;height:60px;display:flex;align-items:center;justify-content:center;background:#eee;border:1px solid #bbb;border-radius:5px;overflow:hidden;padding:5px}
+.experience-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1)}
+.experience-location{font-size:12px;line-height:1.5;color:#aaa;margin:8px 0 0;overflow-wrap:break-word}
+.experience-item .experience-company{font:600 clamp(1.25rem,2.2vw,1.75rem)/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.035em;color:#fff;margin:0 0 14px;overflow-wrap:break-word}
+.experience-item .experience-role{padding:0;margin:0 0 15px;border:0;overflow-wrap:break-word}
+.experience-item .experience-role:last-child{margin-bottom:0}
+.experience-item .experience-role header{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+.experience-item .experience-role h3,.experience-item .experience-role h4{font:italic 500 17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#ddd;margin:0;letter-spacing:0}
+.experience-role-date{font-size:12px;line-height:1.5;color:#aaa}
+.experience-item .experience-role p,.experience-item .experience-role ul{font-size:15px;line-height:1.65;color:#ccc;margin:7px 0 0;overflow-wrap:break-word}
+.experience-item .experience-role ul{padding-left:20px}
+.experience-item .experience-role li+li{margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags .tag{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid #444;border-radius:999px;background:#222;color:#ddd;font:500 12px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(max-width:680px){.experience-item{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 0}.experience-logo{width:100px;height:52px}.experience-item .experience-role header{align-items:flex-start;flex-direction:column;gap:2px}.experience-role-date{font-size:12px}.experience-item .experience-company{margin-bottom:10px}}

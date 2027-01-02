@@ -67,11 +67,11 @@ test("the same Volvelle is present on home and Connect without duplicate link ro
 
 test("every community and creative role is listed on the home page", async () => {
   const html = await readFile(path.join(root, "index.html"), "utf8");
-  for (const name of ["National Service Scheme", "KIIT International MUN", "School of Electronics Engineering", "Machine Intelligence for Research &amp; Innovation", "Kreative Eye", "India Semiconductor Workforce Development Program", "KIIT FEST", "Shrihari Mahalaxmi Industries", "Blinkit", "KIIT University", "Elevate Labs", "Internshala", "John’s Electric Company"]) {
+  for (const name of ["National Service Scheme", "KIIT International MUN", "School of Electronics Engineering", "Machine Intelligence for Research &amp; Innovation", "Kreative Eye", "India Semiconductor Workforce Development Program", "KIIT FEST", "Shrihari Mahalaxmi Industries", "Blinkit", "KIIT University", "Elevate Labs", "Internshala", "Johns Electric Company"]) {
     assert.ok(html.includes(name), `missing role source ${name}`);
   }
-  assert.match(html, /Student Assistant \(Jul 2024–May 2026\)/);
-  assert.match(html, /Lead Photographer \(Jul 2025–Jul 2026\)/);
+  assert.match(html, /Student Assistant<\/h4><span class="experience-role-date">Jul 2024 – May 2026/);
+  assert.match(html, /Lead Photographer<\/h4><span class="experience-role-date">Jul 2025 – Jul 2026/);
 });
 
 test("cross-route transitions have a named, reduced-motion-aware reveal per route family", async () => {

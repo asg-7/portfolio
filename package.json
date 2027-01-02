@@ -6,8 +6,8 @@
     "doc": "docs"
   },
   "scripts": {
-    "build": "node scripts/normalize-shell.mjs && vite build && node scripts/copy-static.mjs",
-    "dev": "node scripts/normalize-shell.mjs && vite",
+    "build": "node scripts/sync-experience.mjs && node scripts/normalize-shell.mjs && vite build && node scripts/copy-static.mjs",
+    "dev": "node scripts/sync-experience.mjs && node scripts/normalize-shell.mjs && vite",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "node --test"
