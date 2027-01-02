@@ -19,20 +19,42 @@
   });
   mobile?.addEventListener('click', (event) => {
     if (event.target instanceof HTMLAnchorElement) {
-      if (new URL(event.target.href).pathname === new URL(root, location.href).pathname) sessionStorage.setItem('portfolio-skip-intro', '1');
       closeMenu();
     }
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeMenu();
   });
-  document.querySelectorAll('.primary-nav a, .site-head .brand, .site-foot .brand').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (link instanceof HTMLAnchorElement && new URL(link.href).pathname === new URL(root, location.href).pathname) sessionStorage.setItem('portfolio-skip-intro', '1');
-    });
+  const themeToggle = document.querySelector('.theme-toggle');
+  const syncTheme = () => {
+    if (!themeToggle) return;
+    const light = document.documentElement.dataset.theme === 'light';
+    themeToggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    themeToggle.textContent = light ? 'Dark mode' : 'Light mode';
+  };
+  syncTheme();
+  themeToggle?.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('portfolio-theme', theme); } catch {}
+    syncTheme();
   });
 
-  // The entry is shown on a fresh Home entry only. Normal category navigation stays immediate.
+  // Fade before navigating in browsers without cross-document view transitions.
+  if (!reduceMotion && !('onpagereveal' in window)) {
+    document.addEventListener('click', (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!(link instanceof HTMLAnchorElement) || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      event.preventDefault();
+      document.documentElement.classList.add('route-leaving');
+      window.setTimeout(() => location.assign(url.href), 160);
+    });
+    window.addEventListener('pageshow', () => document.documentElement.classList.remove('route-leaving'));
+  }
+
+  // Show the introduction whenever Home loads.
   const intro = document.querySelector('#intro');
   document.querySelector('#invert-toggle')?.addEventListener('click', (event) => {
     const button = event.currentTarget;
@@ -41,9 +63,8 @@
     button.setAttribute('aria-pressed', String(inverted));
     button.textContent = inverted ? 'RESTORE' : 'INVERT';
   });
-  const isHome = location.pathname.replace(/\/$/, '').endsWith('/portfolio') || location.pathname === '/' || location.pathname.endsWith('/portfolio/');
-  const skipIntro = sessionStorage.getItem('portfolio-skip-intro') === '1';
-  if (intro && isHome && !skipIntro) {
+  const isHome = body.dataset.route === 'home';
+  if (intro && isHome) {
     intro.classList.add('intro-active');
     document.documentElement.classList.add('has-intro');
     const shutter = intro.querySelector('#shutter');
@@ -98,7 +119,8 @@
       art.dataset.state = key;
       art.dataset.count = String(selected.length);
       art.classList.toggle('has-selection', selected.length > 0);
-      art.setAttribute('aria-label', selected.length ? 'A painted woodland scene with a small figure and flowers' : 'Painting will appear when a quality is selected');
+      const descriptions = ['Painting will appear when a quality is selected', 'A small figure appears in the painting', 'More of the woodland scene appears', 'The complete woodland painting with flowers'];
+      art.setAttribute('aria-label', descriptions[selected.length]);
       stateText.textContent = `${selected.length} of 3 qualities selected`;
       const menu = document.querySelector('.look-connect-menu');
       if (menu instanceof HTMLDetailsElement) {
@@ -127,7 +149,7 @@
         }
       });
     }, { threshold: 0.18 });
-    document.querySelectorAll('.section, .project, .resume-summary article, .case-block, .pathway-card').forEach((element) => {
+    document.querySelectorAll('.project, .resume-summary article, .case-block, .pathway-card').forEach((element) => {
       element.classList.add('reveal');
       observer.observe(element);
     });

@@ -16,6 +16,7 @@ roots.forEach((root) => {
     <Volvelle
       items={destinations}
       openOnMount
+      centerLabel="LET'S CONNECT"
       labels={{ question: "LET'S CONNECT", menu: "Contact destinations" }}
       onChoose={(item) => {
         const destination = destinations.find((entry) => entry.id === item.id);

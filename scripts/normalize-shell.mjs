@@ -24,7 +24,10 @@ for (const file of await pages(root)) {
   const footer = `<footer class="site-foot"><a class="brand" href="${base}">AS<span> / PORTFOLIO</span></a><nav aria-label="Footer navigation"><a href="${base}">Home</a><a href="${base}about/">About</a><a href="${base}resume/">Resume</a><a href="${base}connect/">Connect</a></nav><a class="foot-mail" href="mailto:anubhavsengupta618@gmail.com">EMAIL ANUBHAV ↗</a><small>BHUBANESWAR · INDIA</small></footer>`;
   const headerPattern = /<header class="site-head">[\s\S]*?<\/header>/;
   const footerPattern = /<footer class="site-foot">[\s\S]*?<\/footer>/;
-  html = headerPattern.test(html) ? html.replace(headerPattern, header) : html.replace(/<body\b[^>]*>/, (opening) => `${opening}${header}`);
+  const headerWithTheme = header.replace('<button class="menu-toggle"', '<button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button><button class="menu-toggle"');
+  html = headerPattern.test(html) ? html.replace(headerPattern, headerWithTheme) : html.replace(/<body\b[^>]*>/, (opening) => `${opening}${headerWithTheme}`);
+  const themeInit = `<script id="theme-init">try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>`;
+  html = html.replace(/<script id="theme-init">[\s\S]*?<\/script>/g, '').replace('<head>', `<head>${themeInit}`);
   html = footerPattern.test(html) ? html.replace(footerPattern, footer) : html.replace("</body>", `${footer}</body>`);
   html = html.replace(/<body(?![^>]*data-root)([^>]*)>/, `<body data-root="${base}"${"$1"}>`);
   const page = relative === "index.html" ? "home" : relative.startsWith("projects/") ? "projects" : relative.startsWith("experience/") ? "experience" : relative.startsWith("about/") ? "about" : relative.startsWith("resume/") ? "resume" : relative.startsWith("connect/") || relative.startsWith("contact/") ? "connect" : relative.startsWith("certificates/") ? "certificates" : relative.startsWith("accomplishments/") ? "accomplishments" : "home";

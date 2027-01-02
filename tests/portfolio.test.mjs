@@ -38,17 +38,19 @@ test("home keeps the name on one line and provides three animated route cards", 
   assert.match(html, /id="home-contact-volvelle"/);
 });
 
-test("What I Look For keeps the full painting available for every selection", async () => {
+test("What I Look For reveals the painting in stages", async () => {
   const html = await readFile(path.join(root, "about/index.html"), "utf8");
   const script = await readFile(path.join(root, "site.js"), "utf8");
-  assert.match(html, /look-painting[^>]+painting-color\.png/);
+  for (const stage of [1, 2, 3]) {
+    assert.match(html, new RegExp(`painting-stage-${stage}\\.webp`));
+    await access(path.join(root, `assets/look-for/painting-stage-${stage}.webp`));
+  }
   assert.match(html, /Impactful work[\s\S]*Meaningful work[\s\S]*Diverse team of talented folks/);
   assert.match(script, /has-selection/);
   assert.match(html, /class="look-connect-menu" hidden/);
   assert.match(script, /menu\.open = true/);
   assert.doesNotMatch(html, /Good work has|a point of view/);
   assert.doesNotMatch(script, /backgroundImage\s*=\s*selected\.length/);
-  await access(path.join(root, "assets/look-for/painting-color.png"));
 });
 
 test("the same Volvelle is present on home and Connect without duplicate link rows", async () => {
@@ -75,17 +77,14 @@ test("every community and creative role is listed on the home page", async () =>
   assert.match(html, /Lead Photographer<\/h4><span class="experience-role-date">Jul 2025 – Jul 2026/);
 });
 
-test("cross-route transitions have a named, reduced-motion-aware reveal per route family", async () => {
+test("cross-route transitions fade out before fading in", async () => {
   const css = await readFile(path.join(root, "styles.css"), "utf8");
   const normalizer = await readFile(path.join(root, "scripts/normalize-shell.mjs"), "utf8");
   assert.match(css, /@view-transition\s*\{\s*navigation:auto\s*\}/);
-  for (const route of ["home", "about", "projects", "experience", "connect", "certificates", "accomplishments"]) {
-    assert.match(css, new RegExp(`view-transition-new\\(route-${route}\\)`));
-  }
-  assert.match(css, /prefers-reduced-motion:reduce[\s\S]*view-transition-new\(route-connect\)/);
+  assert.match(css, /view-transition-old\(root\)\{animation:page-out/);
+  assert.match(css, /view-transition-new\(root\)\{animation:page-in \.2s ease-out \.16s/);
+  assert.match(css, /prefers-reduced-motion:reduce[\s\S]*view-transition-new\(root\)/);
   assert.match(normalizer, /data-route="\$\{page\}"/);
-  assert.match(css, /route-home-fast \.28s/);
-  assert.doesNotMatch(css.slice(css.lastIndexOf("/* Keep page changes")), /clip-path/);
 });
 
 
@@ -151,9 +150,9 @@ test("all production route files are copied into the build output", async () => 
   await access(path.join(root, "dist"));
   for (const route of routeFiles) await access(path.join(root, "dist", route));
   await access(path.join(root, "dist", "Anubhav_Sengupta_Technical_Resume.pdf"));
-  await access(path.join(root, "dist", "assets/look-for/painting-color.png"));
+  await access(path.join(root, "dist", "assets/look-for/painting-stage-3.webp"));
   const builtAssets = await readdir(path.join(root, "dist", "assets"));
-  await access(path.join(root, "dist/assets/look-for/painting-color.png"));
+  for (const stage of [1, 2, 3]) await access(path.join(root, `dist/assets/look-for/painting-stage-${stage}.webp`));
 });
 
 test("local links resolve to a file or directory in the repository", async () => {

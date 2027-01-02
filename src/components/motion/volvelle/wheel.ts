@@ -24,6 +24,7 @@ type WheelOptions = {
   controlled: boolean;
   reduced: boolean;
   hover: boolean;
+  centerLabel?: string;
   t: (key: keyof typeof volvelleMessages, values?: Record<string, string>) => string;
   onOpen: (open: boolean) => void;
   onChoose: (item: Item, action: Action | null) => void;
@@ -58,8 +59,9 @@ const el = <K extends keyof SVGElementTagNameMap>(
 };
 
 /** Everything drawn or announced, so items rebuilt with the same content cost nothing. */
-const print = ({ items, t }: Pick<WheelOptions, "items" | "t">) =>
+const print = ({ items, t, centerLabel }: Pick<WheelOptions, "items" | "t" | "centerLabel">) =>
   JSON.stringify([
+    centerLabel,
     items.map((it) => [
       it.id,
       it.name,
@@ -427,6 +429,16 @@ export class Wheel {
   private face(): (g: SVGGElement) => void {
     if (!this.open) return this.pill();
     const it = this.opts.items[this.aim.item];
+    if (this.opts.centerLabel) {
+      return (g) => {
+        const title = el("text", g, { class: "v-ask", y: it ? 0 : 7 });
+        title.textContent = this.opts.centerLabel ?? "";
+        if (it) {
+          const note = el("text", g, { class: "v-note", y: 25, "font-size": 15 });
+          note.textContent = it.name;
+        }
+      };
+    }
     if (!it)
       return (g) => {
         const t = el("text", g, { class: "v-ask", y: 7 });
@@ -446,7 +458,8 @@ export class Wheel {
   /** The closed pill: icon, where you are, and, with a mouse, the key that opens it. All insets come from its height. */
   private pill() {
     const it = this.opts.items[this.value];
-    const name = this.measure(it.name, 16, 560);
+    const title = this.opts.centerLabel ?? it.name;
+    const name = this.measure(title, 16, 560);
     const cap = this.opts.hover ? this.measure(this.opts.t("space"), 12, 560) + 18 : 0;
     const inset = PILL_H - ICON / 2 + 3;
     const total = inset + ICON + 9 + name + (cap ? 14 + cap + PILL_H - 13 : PILL_H - 4);
@@ -460,7 +473,7 @@ export class Wheel {
       });
       this.stamp(icon, it.icon);
       const t = el("text", g, { class: "v-name", x: left + ICON + 9, y: 5.6 });
-      t.textContent = it.name;
+      t.textContent = title;
       if (!cap) return;
       const x = total / 2 - (PILL_H - 13) - cap;
       el("rect", g, { class: "v-key", x, y: -13, width: cap, height: 26, rx: 13 });
@@ -744,7 +757,7 @@ export class Wheel {
 
   private describe() {
     const it = this.opts.items[this.value];
-    this.button.setAttribute("aria-label", this.opts.t("trigger", { name: it.name }));
+    this.button.setAttribute("aria-label", this.opts.t("trigger", { name: this.opts.centerLabel ?? it.name }));
     this.button.setAttribute("aria-expanded", String(this.open));
     this.menu.hidden = !this.open;
     this.root.toggleAttribute("data-open", this.open);

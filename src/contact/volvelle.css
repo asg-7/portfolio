@@ -4,17 +4,17 @@
   --muted-foreground: var(--light-grey);
   --primary: var(--white);
   --primary-foreground: var(--black);
-  --v-ring: #3a3a3a;
-  --v-scale: #bdbdbd;
+  --v-ring: var(--tone-58);
+  --v-scale: var(--tone-189);
   --v-size: min(520px, 78vw);
   margin-inline: auto;
 }
-.volvelle .v-piece { fill: #3a3a3a; }
-.volvelle .v-hub { fill: #111; }
-.volvelle .v-ticks { stroke: #777; }
-.volvelle .v-note, .volvelle .v-key-text { fill: #ccc; }
-.volvelle .v-key { stroke: #666; }
-.volvelle .v-button { color: #fff; }
+.volvelle .v-piece { fill: var(--tone-58); }
+.volvelle .v-hub { fill: var(--tone-17); }
+.volvelle .v-ticks { stroke: var(--tone-119); }
+.volvelle .v-note, .volvelle .v-key-text { fill: var(--tone-204); }
+.volvelle .v-key { stroke: var(--tone-102); }
+.volvelle .v-button { color: var(--tone-255); }
 @media (max-width: 600px) { .volvelle { --v-size: min(380px, 88vw); } }
 
 .volvelle .v-ask{font-size:16px!important;letter-spacing:-.04em!important}

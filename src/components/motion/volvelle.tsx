@@ -62,11 +62,13 @@ export type VolvelleProps = {
   labels?: Partial<typeof volvelleMessages>;
   /** Show the full wheel on mount without moving keyboard focus. */
   openOnMount?: boolean;
+  /** Keep a shared title in the center while destinations are highlighted. */
+  centerLabel?: string;
   /** Classes for the square wheel container. */
   className?: string;
 };
 
-export function Volvelle({ items, value, defaultValue, onChoose, labels, className, openOnMount = false }: VolvelleProps) {
+export function Volvelle({ items, value, defaultValue, onChoose, labels, className, centerLabel, openOnMount = false }: VolvelleProps) {
   const host = useRef<HTMLDivElement>(null);
   const wheel = useRef<Wheel | null>(null);
   const [open, setOpen] = useState(false);
@@ -90,6 +92,7 @@ export function Volvelle({ items, value, defaultValue, onChoose, labels, classNa
     controlled: value !== undefined,
     reduced: !!reduced,
     hover,
+    centerLabel,
   };
   const latest = useRef({ settings, onChoose });
   // The wheel outlives its props: new items or labels update it in place, open or not.
